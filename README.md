@@ -29,7 +29,7 @@ This project demonstrates how to fine-tune BERT using LoRA (Low-Rank Adaptation)
 │   └── tokenized_data/
 │       ├── train/            # Training set (70%)
 │       ├── validation/       # Validation set (15%)
-│       └── test/             # Test set (15%)
+│       └── test/             # Test set (5%, unpadded for faster per-example inference)
 ├── adapters/                 # LoRA adapter weights
 │   └── bert-base-cased-sentiment-lora/
 │       └── final/

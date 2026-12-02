@@ -82,6 +82,17 @@ test_tokenized = test_data.map(
     remove_columns=["text"]  # Only remove text column, keep labels
 )
 
+# The test split is evaluated one example at a time, so it doesn't need
+# padding. Trimming each example to its real length keeps the same tokens
+# and predictions while making inference much faster.
+def remove_padding(example):
+    length = sum(example["attention_mask"])
+    for key in ("input_ids", "attention_mask", "token_type_ids"):
+        example[key] = example[key][:length]
+    return example
+
+test_tokenized = test_tokenized.map(remove_padding)
+
 # Create output directory if it doesn't exist
 output_dir = "./data/tokenized_data"
 os.makedirs(output_dir, exist_ok=True)
